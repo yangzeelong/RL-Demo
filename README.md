@@ -16,26 +16,39 @@ A hands-on reinforcement learning demo, built step by step with Python first and
 
 ## Quick start
 
-Python 3.10 or newer is recommended.
+We use [uv](https://docs.astral.sh/uv/) to manage Python versions, dependencies, and the virtual environment. Python 3.10 or newer is required.
+
+Install uv by following the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+Then run:
 
 ```bash
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv sync
 ```
+
+This creates the project environment, installs dependencies, and creates or updates `uv.lock`.
 
 Run the first demos:
 
 ```bash
-python examples/01_manual_control.py
-python examples/02_random_agent.py
+uv run python examples/01_manual_control.py
+uv run python examples/02_random_agent.py
 ```
 
 Run tests:
 
 ```bash
-python -m pytest
+uv run pytest
+```
+
+If you want to activate the environment manually:
+
+```bash
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+
+# Linux/macOS
+source .venv/bin/activate
 ```
 
 ## Controls
@@ -44,6 +57,17 @@ python -m pytest
 - R: reset the episode
 - Space: pause/resume the random agent demo
 - Esc: quit
+
+## Planned environments
+
+We will keep a small set of environments and run multiple algorithms in each one:
+
+1. **GridWorld** — discrete states and actions; learn Random Agent, Q-Learning, and SARSA.
+2. **CliffWalking** — introduce risk and penalties; compare on-policy and off-policy learning.
+3. **CartPole** — continuous observations; introduce neural networks and DQN.
+4. **MountainCar (optional)** — a further challenge for exploration and delayed rewards.
+
+The algorithms are not separate games. Reusing the same environment makes it easier to compare how different algorithms behave.
 
 ## Project structure
 
@@ -62,3 +86,4 @@ tests/          Automated tests
 - Prefer readable code and small runnable steps over premature abstraction.
 - Make each learning stage observable and reproducible.
 - Start with Python; introduce C++ only after the concepts are clear.
+- Use uv for dependency and environment management.
