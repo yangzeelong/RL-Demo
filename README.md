@@ -31,15 +31,17 @@ This creates the project environment, installs dependencies, and creates or upda
 Run the first demos:
 
 ```bash
-uv run python examples/01_manual_control.py
-uv run python examples/02_random_agent.py
+uv run python -m examples.01_manual_control
+uv run python -m examples.02_random_agent
 ```
 
 Run tests:
 
 ```bash
-uv run pytest
+uv run python -m pytest
 ```
+
+We use Python's module execution mode (`-m`) consistently. This ensures the project root is on the module search path, so imports such as `environments.grid_world` work when running demos and tests.
 
 If you want to activate the environment manually:
 
