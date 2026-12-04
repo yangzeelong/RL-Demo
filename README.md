@@ -14,6 +14,37 @@ A hands-on reinforcement learning demo, built step by step with Python first and
 | 5 | CartPole | Apply the ideas to a classic control task |
 | 6 | C++ | Reimplement the environment and compare performance |
 
+## Architecture
+
+The project separates environment rules, agent decisions, experiment execution, and visualization. The runner coordinates the interaction loop; the environment does not need to know which learning algorithm is controlling it.
+
+```mermaid
+flowchart TD
+    User["User"] --> Runner["Example / Experiment Runner"]
+
+    subgraph Core["Reinforcement Learning Loop"]
+        Runner -->|"current state"| Agent["Agent"]
+        Agent -->|"selected action"| Runner
+        Runner -->|"step(action)"| Env["Environment"]
+        Env -->|"next state, reward, done"| Runner
+    end
+
+    Runner -->|"state, action, reward, metrics"| Viz["Visualization"]
+    Viz --> Screen["Pygame Window / Charts"]
+
+    Tests["Automated Tests"] -.->|"verify environment rules"| Env
+```
+
+**Responsibilities**
+
+- **Environment** — owns the world state and transition rules; receives an action and returns the next state, reward, and episode status.
+- **Agent** — selects actions based on observations; learning agents will also update their policy from experience.
+- **Runner** — coordinates episodes and the interaction loop, keeping the environment independent from a particular algorithm.
+- **Visualization** — displays the environment, agent behavior, and training metrics without owning the learning logic.
+- **Tests** — verify environment behavior and other components as they are introduced.
+
+The diagram describes the intended project structure as it grows. The current first step focuses on GridWorld and a Random Agent.
+
 ## Quick start
 
 We use [uv](https://docs.astral.sh/uv/) to manage Python versions, dependencies, and the virtual environment. Python 3.10 or newer is required.
